@@ -44,7 +44,7 @@ class TheRunningEdgeView extends WatchUi.WatchFace {
     dc.drawText(
         centerX,
         centerY - 50,
-        impactItalicFont,
+        Graphics.FONT_LARGE,
         formatTime(now),
         Graphics.TEXT_JUSTIFY_CENTER
     );
@@ -52,7 +52,7 @@ class TheRunningEdgeView extends WatchUi.WatchFace {
     dc.drawText(
         centerX,
         centerY - 10,
-        impactItalicFont,
+        Graphics.FONT_LARGE,
         '#CONQUER CONSISTENCY',
         Graphics.TEXT_JUSTIFY_CENTER
     );

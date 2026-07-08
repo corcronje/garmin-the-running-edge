@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<iq:application xmlns:iq="http://www.garmin.com/xml/connectiq"
+    id="5efa7204-7200-422f-af84-14943a39f779"
+    type="watchface"
+    name="@Strings.AppName"
+    entry="TheRunningEdgeApp"
+    minApiLevel="3.2.0">
+    <iq:languages>
+        <iq:language>eng</iq:language>
+    </iq:languages>
+    <iq:products>
+        <iq:product id="fr965"/>
+        <iq:product id="vivoactive5"/>
+    </iq:products>
+</iq:application>

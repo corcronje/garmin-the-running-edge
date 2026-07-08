@@ -44,16 +44,16 @@ class TheRunningEdgeView extends WatchUi.WatchFace {
     dc.drawText(
         centerX,
         centerY - 50,
-        Graphics.FONT_LARGE,
+        impactItalicFont,
         formatTime(now),
         Graphics.TEXT_JUSTIFY_CENTER
     );
 
     dc.drawText(
         centerX,
-        centerY - 10,
-        Graphics.FONT_LARGE,
-        '#CONQUER CONSISTENCY',
+        centerY + 60,
+        Graphics.FONT_XTINY,
+        "#CONQUER CONSISTENCY",
         Graphics.TEXT_JUSTIFY_CENTER
     );
 }

@@ -1,0 +1,4 @@
+<resources>
+    <font id="ImpactItalic" filename="fonts/Impact.fnt" />
+    <bitmap id="MyLogo" filename="images/logo.png" />
+</resources>

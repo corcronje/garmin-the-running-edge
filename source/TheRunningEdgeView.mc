@@ -7,9 +7,10 @@ class TheRunningEdgeView extends WatchUi.WatchFace {
     const TRE_BLUE = 0x0076a4;
     const TRE_GRAY = 0x808285;
     private var impactItalicFont;
+    private var myImageLogo;
+
     function initialize() {
         WatchFace.initialize();
-        impactItalicFont = Ui.loadResource(Rez.Fonts.ImpactItalic);
     }
 
     function formatTime(now) {
@@ -19,21 +20,41 @@ class TheRunningEdgeView extends WatchUi.WatchFace {
         ]);
     }
 
-    function onUpdate(dc) {
-        var now = System.getClockTime();
-        var centerX = dc.getWidth() / 2;
-        var centerY = dc.getHeight() / 2;
-
-        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
-        dc.clear();
-
-        dc.setColor(TRE_BLUE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(
-            centerX,
-            centerY - 30,
-            impactItalicFont,
-            formatTime(now),
-            Graphics.TEXT_JUSTIFY_CENTER
-        );
+    function onLayout(dc) {
+       impactItalicFont = WatchUi.loadResource(Rez.Fonts.ImpactItalic);
+       myImageLogo = WatchUi.loadResource(Rez.Drawables.MyLogo);
     }
+
+    function onUpdate(dc) {
+    var now = System.getClockTime();
+    var centerX = dc.getWidth() / 2;
+    var centerY = dc.getHeight() / 2;
+
+    // First argument is text color (white), second argument is screen background (black)
+    dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
+    dc.clear(); // Screen is now completely black
+
+    var imgX = centerX - (myImageLogo.getWidth() / 2);
+    var imgY = centerY - 150; // Positions the image above your clock text
+        
+    dc.drawBitmap(imgX, imgY, myImageLogo);
+
+    // Keep foreground white, make text background transparent
+    dc.setColor(TRE_BLUE, Graphics.COLOR_TRANSPARENT);
+    dc.drawText(
+        centerX,
+        centerY - 50,
+        impactItalicFont,
+        formatTime(now),
+        Graphics.TEXT_JUSTIFY_CENTER
+    );
+
+    dc.drawText(
+        centerX,
+        centerY - 10,
+        impactItalicFont,
+        '#CONQUER CONSISTENCY',
+        Graphics.TEXT_JUSTIFY_CENTER
+    );
+}
 }
